@@ -1,3 +1,4 @@
+#[cfg(feature = "display-info")]
 use display_info::DisplayInfo;
 use shellver::Shell;
 use sysinfo::*;
@@ -146,6 +147,7 @@ pub fn get_gpu_name_pretty() -> Option<String> {
 }
 
 /// Gets the screen resolution and returns it as (width, height)
+#[cfg(feature = "display-info")]
 pub fn get_screen_resolution() -> Option<(u64, u64)> {
     let displays = DisplayInfo::all()
         .inspect_err(|e| tracing::warn!("Error fetching displays: {:?}", e))
@@ -154,6 +156,7 @@ pub fn get_screen_resolution() -> Option<(u64, u64)> {
     Some((display.width as u64, display.height as u64))
 }
 
+#[cfg(feature = "display-info")]
 pub fn get_screen_refresh_rate() -> Option<u64> {
     // repeated variable between this and get_screen_resolution, we can pass a reference if display
     // is true later on
@@ -163,6 +166,16 @@ pub fn get_screen_refresh_rate() -> Option<u64> {
     let display = displays.first()?;
 
     (display.frequency > 0.0).then_some(display.frequency as u64)
+}
+
+#[cfg(not(feature = "display-info"))]
+pub fn get_screen_resolution() -> Option<(u64, u64)> {
+    None
+}
+
+#[cfg(not(feature = "display-info"))]
+pub fn get_screen_refresh_rate() -> Option<u64> {
+    None
 }
 
 pub fn get_host_name() -> Option<String> {

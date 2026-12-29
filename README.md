@@ -37,6 +37,14 @@ cargo install --git https://github.com/lemuray/rustfetch.git --tag v0.3.1
 
 <sub>Tested on: Fedora 43, Arch Linux (x86_64). rustc 1.93.0</sub>
 
+To build without screen information and its platform display dependencies, use:
+
+```bash
+cargo install --git https://github.com/lemuray/rustfetch.git --no-default-features
+```
+
+The default build includes screen resolution and refresh rate detection.
+
 ## Usage
 **You can run the CLI with the default config by typing ```rustfetch```**
 
