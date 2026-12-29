@@ -14,7 +14,7 @@ Rustfetch is a CLI tool designed to **fetch system information** in the **fastes
 	<img src="docs/images/execution_time.png">
 </p>
 <p align="center">
-	<sub>Tests ran on identical hardware with default configs, using the <a href="docs/architecture.md/#runtimesh">runtime script</a> (30 runs, 5 warmups).</sub>
+	<sub>Tests ran on identical hardware with default configs (Version 0.3.0), using the <a href="docs/architecture.md/#runtimesh">runtime script</a> (30 runs, 5 warmups).</sub>
 </p>
 
 ## Installation
@@ -30,12 +30,20 @@ nix shell nixpkgs#rustfetch
 
 Alternatively, you can build the latest release from source:
 ```bash
-cargo install --git https://github.com/lemuray/rustfetch.git --tag v0.3.0
+cargo install --git https://github.com/lemuray/rustfetch.git --tag v0.3.1
 ```
 
 **In case installation fails** or you want to know more about the installation process, visit our [guide to installation](docs/guide_to_installation.md).
 
-<sub>Tested on: macOS (Apple Silicon), Fedora 43, Arch Linux (x86_64). rustc 1.93.0</sub>
+<sub>Tested on: Fedora 43, Arch Linux (x86_64). rustc 1.93.0</sub>
+
+To build without screen information and its platform display dependencies, use:
+
+```bash
+cargo install --git https://github.com/lemuray/rustfetch.git --no-default-features
+```
+
+The default build includes screen resolution and refresh rate detection.
 
 ## Usage
 **You can run the CLI with the default config by typing ```rustfetch```**

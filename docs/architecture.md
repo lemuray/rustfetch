@@ -20,7 +20,6 @@ src/
 ├── platform/       # OS-specific implementations
 │   ├── <a href="#modrs-platform">mod.rs</a>      # Exposes modules based on OS
 │   ├── linux.rs       
-│   └── macos.rs        
 └── sysinfo/        # Cross-platform system info
     └── <a href="#sharedrs">shared.rs</a>   # Generic sysinfo functions
 tests/              # Tests for "cargo test"
@@ -70,7 +69,6 @@ Contains **general purpose functions** shared across multiple files. These must 
 Exposes modules based on operating system, for example:
 
 - If the target OS is **Linux**, the "platform" module will use functions inside linux.rs
-- If the target OS is **MacOS**, the "platform" module will use functions inside macos.rs
 
 Note that **every function that's written in one file must be written in the other**, even if it will never run (As usual, the Rust compiler being strict)
 
